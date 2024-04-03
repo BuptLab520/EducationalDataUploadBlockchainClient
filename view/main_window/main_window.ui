@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>800</width>
-    <height>600</height>
+    <width>873</width>
+    <height>642</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -38,32 +38,345 @@
      <property name="currentIndex">
       <number>0</number>
      </property>
-     <widget class="QWidget" name="page_1">
+     <widget class="QWidget" name="upload_blockchain_page">
       <property name="styleSheet">
        <string notr="true"/>
       </property>
-      <widget class="PushButton" name="pushButton">
+      <widget class="TitleLabel" name="TitleLabel">
        <property name="geometry">
         <rect>
-         <x>290</x>
-         <y>230</y>
-         <width>171</width>
-         <height>30</height>
+         <x>10</x>
+         <y>0</y>
+         <width>174</width>
+         <height>38</height>
         </rect>
        </property>
        <property name="text">
-        <string>异步操作(多线程）</string>
+        <string>注册学位信息</string>
+       </property>
+      </widget>
+      <widget class="StrongBodyLabel" name="StrongBodyLabel_4">
+       <property name="geometry">
+        <rect>
+         <x>450</x>
+         <y>80</y>
+         <width>81</width>
+         <height>33</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>入学时间：</string>
+       </property>
+      </widget>
+      <widget class="StrongBodyLabel" name="StrongBodyLabel_5">
+       <property name="geometry">
+        <rect>
+         <x>450</x>
+         <y>130</y>
+         <width>81</width>
+         <height>33</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>毕业时间：</string>
+       </property>
+      </widget>
+      <widget class="LineEdit" name="LineEdit_6">
+       <property name="geometry">
+        <rect>
+         <x>220</x>
+         <y>80</y>
+         <width>211</width>
+         <height>33</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string/>
+       </property>
+      </widget>
+      <widget class="StrongBodyLabel" name="StrongBodyLabel_6">
+       <property name="geometry">
+        <rect>
+         <x>140</x>
+         <y>80</y>
+         <width>81</width>
+         <height>33</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>身份证：</string>
+       </property>
+      </widget>
+      <widget class="LineEdit" name="LineEdit_7">
+       <property name="geometry">
+        <rect>
+         <x>220</x>
+         <y>130</y>
+         <width>211</width>
+         <height>33</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string/>
+       </property>
+      </widget>
+      <widget class="StrongBodyLabel" name="StrongBodyLabel_7">
+       <property name="geometry">
+        <rect>
+         <x>140</x>
+         <y>130</y>
+         <width>81</width>
+         <height>33</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>姓名：</string>
+       </property>
+      </widget>
+      <widget class="StrongBodyLabel" name="StrongBodyLabel_8">
+       <property name="geometry">
+        <rect>
+         <x>450</x>
+         <y>180</y>
+         <width>81</width>
+         <height>33</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>颁发时间：</string>
+       </property>
+      </widget>
+      <widget class="StrongBodyLabel" name="StrongBodyLabel_9">
+       <property name="geometry">
+        <rect>
+         <x>140</x>
+         <y>180</y>
+         <width>81</width>
+         <height>33</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>学位：</string>
+       </property>
+      </widget>
+      <widget class="LineEdit" name="LineEdit_10">
+       <property name="geometry">
+        <rect>
+         <x>220</x>
+         <y>230</y>
+         <width>211</width>
+         <height>33</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string/>
+       </property>
+      </widget>
+      <widget class="LineEdit" name="LineEdit_11">
+       <property name="geometry">
+        <rect>
+         <x>530</x>
+         <y>230</y>
+         <width>211</width>
+         <height>33</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string/>
+       </property>
+      </widget>
+      <widget class="StrongBodyLabel" name="StrongBodyLabel_10">
+       <property name="geometry">
+        <rect>
+         <x>450</x>
+         <y>230</y>
+         <width>81</width>
+         <height>33</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>证书编号：</string>
+       </property>
+      </widget>
+      <widget class="StrongBodyLabel" name="StrongBodyLabel_11">
+       <property name="geometry">
+        <rect>
+         <x>140</x>
+         <y>230</y>
+         <width>81</width>
+         <height>33</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>毕业院校：</string>
+       </property>
+      </widget>
+      <widget class="LineEdit" name="LineEdit_12">
+       <property name="geometry">
+        <rect>
+         <x>220</x>
+         <y>280</y>
+         <width>211</width>
+         <height>33</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string/>
+       </property>
+      </widget>
+      <widget class="LineEdit" name="LineEdit_13">
+       <property name="geometry">
+        <rect>
+         <x>530</x>
+         <y>280</y>
+         <width>211</width>
+         <height>33</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string/>
+       </property>
+      </widget>
+      <widget class="StrongBodyLabel" name="StrongBodyLabel_12">
+       <property name="geometry">
+        <rect>
+         <x>450</x>
+         <y>280</y>
+         <width>81</width>
+         <height>33</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>校长姓名：</string>
+       </property>
+      </widget>
+      <widget class="StrongBodyLabel" name="StrongBodyLabel_13">
+       <property name="geometry">
+        <rect>
+         <x>140</x>
+         <y>280</y>
+         <width>81</width>
+         <height>33</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>学院：</string>
+       </property>
+      </widget>
+      <widget class="LineEdit" name="LineEdit_14">
+       <property name="geometry">
+        <rect>
+         <x>220</x>
+         <y>330</y>
+         <width>211</width>
+         <height>33</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string/>
+       </property>
+      </widget>
+      <widget class="LineEdit" name="LineEdit_15">
+       <property name="geometry">
+        <rect>
+         <x>530</x>
+         <y>330</y>
+         <width>211</width>
+         <height>33</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string/>
+       </property>
+      </widget>
+      <widget class="StrongBodyLabel" name="StrongBodyLabel_14">
+       <property name="geometry">
+        <rect>
+         <x>450</x>
+         <y>330</y>
+         <width>81</width>
+         <height>33</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>学生公钥：</string>
+       </property>
+      </widget>
+      <widget class="StrongBodyLabel" name="StrongBodyLabel_15">
+       <property name="geometry">
+        <rect>
+         <x>140</x>
+         <y>330</y>
+         <width>81</width>
+         <height>33</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>专业：</string>
+       </property>
+      </widget>
+      <widget class="PushButton" name="PushButton">
+       <property name="geometry">
+        <rect>
+         <x>390</x>
+         <y>390</y>
+         <width>102</width>
+         <height>32</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>注册</string>
+       </property>
+      </widget>
+      <widget class="QDateEdit" name="dateEdit">
+       <property name="geometry">
+        <rect>
+         <x>530</x>
+         <y>80</y>
+         <width>211</width>
+         <height>33</height>
+        </rect>
+       </property>
+      </widget>
+      <widget class="QDateEdit" name="dateEdit_2">
+       <property name="geometry">
+        <rect>
+         <x>530</x>
+         <y>130</y>
+         <width>211</width>
+         <height>33</height>
+        </rect>
+       </property>
+      </widget>
+      <widget class="QDateEdit" name="dateEdit_3">
+       <property name="geometry">
+        <rect>
+         <x>530</x>
+         <y>180</y>
+         <width>211</width>
+         <height>33</height>
+        </rect>
+       </property>
+      </widget>
+      <widget class="ComboBox" name="ComboBox">
+       <property name="geometry">
+        <rect>
+         <x>220</x>
+         <y>180</y>
+         <width>211</width>
+         <height>33</height>
+        </rect>
        </property>
       </widget>
      </widget>
-     <widget class="QWidget" name="page_2">
+     <widget class="QWidget" name="home_page">
       <property name="styleSheet">
        <string notr="true"/>
       </property>
       <widget class="PushButton" name="pushButton_2">
        <property name="geometry">
         <rect>
-         <x>365</x>
+         <x>330</x>
          <y>240</y>
          <width>90</width>
          <height>30</height>
@@ -106,6 +419,11 @@
  </widget>
  <customwidgets>
   <customwidget>
+   <class>ComboBox</class>
+   <extends>QPushButton</extends>
+   <header>qfluentwidgets</header>
+  </customwidget>
+  <customwidget>
    <class>PushButton</class>
    <extends>QPushButton</extends>
    <header>qfluentwidgets</header>
@@ -115,6 +433,21 @@
    <extends>QStackedWidget</extends>
    <header>qfluentwidgets</header>
    <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>StrongBodyLabel</class>
+   <extends>QLabel</extends>
+   <header>qfluentwidgets</header>
+  </customwidget>
+  <customwidget>
+   <class>TitleLabel</class>
+   <extends>QLabel</extends>
+   <header>qfluentwidgets</header>
+  </customwidget>
+  <customwidget>
+   <class>LineEdit</class>
+   <extends>QLineEdit</extends>
+   <header>qfluentwidgets</header>
   </customwidget>
  </customwidgets>
  <resources>

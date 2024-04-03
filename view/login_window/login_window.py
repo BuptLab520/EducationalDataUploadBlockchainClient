@@ -27,7 +27,7 @@ class LoginWindow(FramelessDialog):
 
     def init(self):
         self.mySqlite = SqliteTool()
-        pass
+        self.ui.PasswordLineEdit.setText("123")
 
     def bind_event(self):
         self.ui.login.clicked.connect(self.login)
@@ -45,14 +45,14 @@ class LoginWindow(FramelessDialog):
         encrypted_mnemonic = query_data[0]
         key = generate_key(password)
         try:
-            mnemonic = decrypt_string(encrypted_mnemonic, key)
+            mnemonic_string = decrypt_string(encrypted_mnemonic, key)
         except Exception as e:
             logger.error(e)
             show_dialog(self, '密码错误！')
             return
 
         # 登录成功，进入主界面
-        main_window = MainWindow()
+        main_window = MainWindow(mnemonic_string=mnemonic_string)
         main_window.show()
         show_loading(self, '正在登录...')
         logger.debug('登录成功')

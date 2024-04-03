@@ -15,6 +15,7 @@ class MyIcon(FluentIconBase, Enum):
     EXCEL = 'excel'
     TOOL = 'tool'
     SETTING = 'setting'
+    DEGREE = 'degree'
 
     def path(self, theme=Theme.AUTO):
         if theme == Theme.AUTO:

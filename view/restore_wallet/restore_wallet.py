@@ -92,7 +92,7 @@ class RestoreWalletWindow(FramelessDialog):
             self.mySqlite.operate_one(update_sql, update_value)
 
         # 恢复成功，进入主界面
-        main_window = MainWindow()
+        main_window = MainWindow(mnemonic_string=mnemonic_string)
         main_window.show()
         self.hide()
 
