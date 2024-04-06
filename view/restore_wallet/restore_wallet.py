@@ -73,7 +73,7 @@ class RestoreWalletWindow(FramelessDialog):
         # Account.enable_unaudited_hdwallet_features()
         try:
             # Account.from_mnemonic(mnemonic_string)
-            hdwallet = HDWallet(cryptocurrency=EthereumMainnet)
+            hdwallet = HDWallet(cryptocurrency=EthereumMainnet, use_default_path=True)
             hdwallet.from_mnemonic(
                 mnemonic=mnemonic_string, language="english", passphrase=None
             )

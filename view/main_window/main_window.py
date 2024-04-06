@@ -1,7 +1,10 @@
+import json
 import time
 
 from PySide6.QtWidgets import QTableWidgetItem
 from eth_account import Account
+from hdwallet import HDWallet, BIP44HDWallet
+from hdwallet.cryptocurrencies import EthereumMainnet
 from qfluentwidgets import ToolTipFilter, qconfig, PushButton
 from qframelesswindow import FramelessWindow
 from web3 import Web3
@@ -54,13 +57,14 @@ class MainWindow(FramelessWindow):
     def init(self):
         # 初始化基本信息
         self.mySqlite = SqliteTool()
-        Account.enable_unaudited_hdwallet_features()
-        self.account = Account.from_mnemonic(
-            mnemonic=self.mnemonic_string,
-            account_path="m/44'/60'/0'/0/0"
+        hdwallet = HDWallet(cryptocurrency=EthereumMainnet, use_default_path=True)
+        hdwallet.from_mnemonic(
+            mnemonic=self.mnemonic_string, language="english", passphrase=None
         )
-        self.address = self.account.address
-        self.private_key = self.account.key
+        self.private_key = hdwallet.dumps()['private_key']
+        self.public_key = hdwallet.dumps()['public_key']
+        self.address = hdwallet.dumps()['addresses']['p2pkh']
+
         self.endpoint_list = [
             {
                 'uri': 'https://eth-sepolia.g.alchemy.com/v2/S8F7dBiiLj3g-jdoMTSfWvNwiCkDQvog',
@@ -76,11 +80,9 @@ class MainWindow(FramelessWindow):
 
         self.parent_address_list = []
         for i in range(5):
-            account = Account.from_mnemonic(
-                mnemonic=self.mnemonic_string,
-                account_path="m/0'/0'/0'/0/" + str(i)
-            )
-            parent_address = account.address
+            account = mnemonic_to_child_account(self.mnemonic_string, i)
+            parent_address = account['address']
+
             mnemonic_string = parent_address_to_mnemonic(parent_address)
             first_child_address = mnemonic_to_child_account(mnemonic_string, 0)['address']
             self.parent_address_list.append({
