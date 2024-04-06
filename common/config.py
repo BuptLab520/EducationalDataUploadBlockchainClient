@@ -18,10 +18,10 @@ class Config(MyQConfig):
     save_password = ConfigItem("MainWindow", "save_password", True, BoolValidator())
 
 
-YEAR = 2023
-AUTHOR = "Cheukfung"
+YEAR = 2024
+AUTHOR = "WarmheartedYang"
 VERSION = '0.0.1'
-FEEDBACK_URL = "https://github.com/Cheukfung"
+FEEDBACK_URL = "https://github.com/WarmheartedYang"
 
 cfg = Config()
 qconfig.themeColor = ColorConfigItem("QFluentWidgets", "ThemeColor", '#70d5f3')

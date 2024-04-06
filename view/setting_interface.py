@@ -23,25 +23,25 @@ class SettingInterface(ScrollArea):
         self.settingLabel = QLabel("设置", self)
 
         # personalization
-        self.personalGroup = SettingCardGroup("账号设置", self.scrollWidget)
-        self.save_password = SwitchSettingCard(
-            MyIcon.SAVE,
-            '保存密码', '是否需要加密保存你的密码',
-            configItem=cfg.save_password,
-            parent=self.personalGroup
-        )
-        self.auto_login = SwitchSettingCard(
-            MyIcon.SAVE_SESSION,
-            "自动登录", "下次打开软件是否自动登录",
-            configItem=cfg.auto_login,
-            parent=self.personalGroup
-        )
-        self.logoutCard = PrimaryPushSettingCard(
-            '退出',
-            FIcon.EMBED,
-            '退出登录', '退出当前登录的账号，下次你必须重新登录',
-            self.personalGroup
-        )
+        # self.personalGroup = SettingCardGroup("账号设置", self.scrollWidget)
+        # self.save_password = SwitchSettingCard(
+        #     MyIcon.SAVE,
+        #     '保存密码', '是否需要加密保存你的密码',
+        #     configItem=cfg.save_password,
+        #     parent=self.personalGroup
+        # )
+        # self.auto_login = SwitchSettingCard(
+        #     MyIcon.SAVE_SESSION,
+        #     "自动登录", "下次打开软件是否自动登录",
+        #     configItem=cfg.auto_login,
+        #     parent=self.personalGroup
+        # )
+        # self.logoutCard = PrimaryPushSettingCard(
+        #     '退出',
+        #     FIcon.EMBED,
+        #     '退出登录', '退出当前登录的账号，下次你必须重新登录',
+        #     self.personalGroup
+        # )
 
         # application
         self.aboutGroup = SettingCardGroup('关于', self.scrollWidget)
@@ -86,15 +86,15 @@ class SettingInterface(ScrollArea):
 
     def __init_layout(self):
         self.settingLabel.move(20, 20)
-        self.personalGroup.addSettingCard(self.save_password)
-        self.personalGroup.addSettingCard(self.auto_login)
-        self.personalGroup.addSettingCard(self.logoutCard)
+        # self.personalGroup.addSettingCard(self.save_password)
+        # self.personalGroup.addSettingCard(self.auto_login)
+        # self.personalGroup.addSettingCard(self.logoutCard)
         self.aboutGroup.addSettingCard(self.themeCard)
         self.aboutGroup.addSettingCard(self.themeColorCard)
         self.aboutGroup.addSettingCard(self.aboutCard)
         self.expandLayout.setSpacing(28)
         self.expandLayout.setContentsMargins(60, 0, 60, 0)
-        self.expandLayout.addWidget(self.personalGroup)
+        # self.expandLayout.addWidget(self.personalGroup)
         self.expandLayout.addWidget(self.aboutGroup)
         self.scrollWidget.setObjectName('scrollWidget')
         self.settingLabel.setObjectName('settingLabel')
@@ -121,5 +121,5 @@ class SettingInterface(ScrollArea):
         cfg.themeChanged.connect(lambda: set_stylesheet(self, 'setting_interface'))
         self.themeColorCard.colorChanged.connect(setThemeColor)
         # about
-        self.logoutCard.clicked.connect(self.__logout)
+        # self.logoutCard.clicked.connect(self.__logout)
         self.aboutCard.clicked.connect(lambda: QDesktopServices.openUrl(QUrl(FEEDBACK_URL)))

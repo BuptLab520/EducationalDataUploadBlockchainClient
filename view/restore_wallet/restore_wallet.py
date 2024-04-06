@@ -1,4 +1,7 @@
 from eth_account import Account
+from hdwallet import HDWallet
+from hdwallet.cryptocurrencies import EthereumMainnet
+
 from common.my_logger import my_logger as logger
 from common.SQLiteUtil import SqliteTool
 from common.aes import generate_key, encrypt_string
@@ -67,9 +70,13 @@ class RestoreWalletWindow(FramelessDialog):
 
         # 尝试使用助记词恢复账户
         mnemonic_string = ' '.join(mnemonic_list)
-        Account.enable_unaudited_hdwallet_features()
+        # Account.enable_unaudited_hdwallet_features()
         try:
-            account = Account.from_mnemonic(mnemonic_string)
+            # Account.from_mnemonic(mnemonic_string)
+            hdwallet = HDWallet(cryptocurrency=EthereumMainnet)
+            hdwallet.from_mnemonic(
+                mnemonic=mnemonic_string, language="english", passphrase=None
+            )
         except Exception as e:
             logger.error(e)
             show_dialog(self, '账户恢复失败！')

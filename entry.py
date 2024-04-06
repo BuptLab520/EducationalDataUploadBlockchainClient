@@ -21,8 +21,30 @@ app.installTranslator(translator)
 
 def main():
     mySqlite = SqliteTool()
+    create_account_tb_sql = "create table if not exists account(" \
+                    "id int primary key," \
+                    "encrypted_mnemonic text not null" \
+                    ");"
+    mySqlite.create_tabel(create_account_tb_sql)
+    create_degree_tb_sql = "create table if not exists degree(" \
+                    "id integer primary key autoincrement," \
+                    "identity text not null," \
+                    "name text not null,"\
+                    "degree text not null," \
+                    "graduate_school text not null," \
+                    "academy text not null," \
+                    "major text not null," \
+                    "start_time text not null," \
+                    "end_time text not null," \
+                    "time text not null," \
+                    "cert_num text not null,"\
+                    "authenticator text not null," \
+                    "student_public_key text not null," \
+                    "state text not null"\
+                    ");"
+    mySqlite.create_tabel(create_degree_tb_sql)
     select_sql = "select encrypted_mnemonic from account where id = 1"
-    account =mySqlite.query_one(select_sql)
+    account = mySqlite.query_one(select_sql)
     if account is None:
         welcome_window = WelcomeWindow()
         welcome_window.show()

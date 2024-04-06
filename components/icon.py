@@ -15,7 +15,7 @@ class MyIcon(FluentIconBase, Enum):
     EXCEL = 'excel'
     TOOL = 'tool'
     SETTING = 'setting'
-    DEGREE = 'degree'
+    UPLOAD_BLOCKCHAIN = 'upload_blockchain'
 
     def path(self, theme=Theme.AUTO):
         if theme == Theme.AUTO:

@@ -26,5 +26,7 @@
     <file>images/icons/setting_white.svg</file>
     <file>images/icons/tool_black.svg</file>
     <file>images/icons/tool_white.svg</file>
+    <file>images/icons/upload_blockchain_black.svg</file>
+    <file>images/icons/upload_blockchain_white.svg</file>
   </qresource>
 </RCC>

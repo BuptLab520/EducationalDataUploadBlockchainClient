@@ -16,9 +16,6 @@ class SqliteTool():
         # 创建游标
         self._cur = self._conn.cursor()
 
-        create_tb_sql = "create table if not exists account(id  int  primary key,encrypted_mnemonic text not null);"
-        self.create_tabel(create_tb_sql)
-
     def close_con(self):
         """
         关闭连接对象——主动调用
