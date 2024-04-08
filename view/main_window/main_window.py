@@ -1,7 +1,5 @@
-import json
-import time
-
-from PySide6.QtWidgets import QTableWidgetItem
+from PySide6.QtGui import QColor
+from PySide6.QtWidgets import QTableWidgetItem, QPushButton
 from eth_account import Account
 from hdwallet import HDWallet, BIP44HDWallet
 from hdwallet.cryptocurrencies import EthereumMainnet
@@ -15,7 +13,7 @@ from common.config import cfg
 from common.my_logger import my_logger as logger
 from common.public import set_stylesheet, show_dialog, show_toast, show_loading, hide_loading
 from common.utils import parent_address_to_mnemonic, \
-    mnemonic_to_child_account, get_list_hash, get_encrypt_dict
+    mnemonic_to_child_account, get_list_hash, get_encrypt_dict, get_decrypt_dict
 from components.custom_titlebar import CustomTitleBar
 from view.navigation_interface import NavigationInterface
 from view.setting_interface import SettingInterface
@@ -43,14 +41,16 @@ class MainWindow(FramelessWindow):
         self.init()
         # 组件绑定
         self.bind_event()
+        # 初始化我的界面
+        self.init_mine_page()
         # 初始化导航栏界面
         self.init_navigation()
         # 初始化注册界面
         self.init_register_page()
         # 初始化上链界面
         self.init_upload_blockchain_page()
-        # 初始化我的界面
-        self.init_mine_page()
+        # 初始化查询界面
+        self.init_query_page()
         # 初始化设置界面
         self.init_setting_page()
 
@@ -74,23 +74,69 @@ class MainWindow(FramelessWindow):
             {
                 'uri': 'http://127.0.0.1:8545',
                 'label': '以太坊本地测试网',
-                'contract_address': '0x20f35fB98c90EfC10164B0C7264133140AA22952',
+                'contract_address': '0xA774A5EfF794edf5E357d272aD537A9e8bFD4619',
             },
         ]
 
-        self.parent_address_list = []
-        for i in range(5):
-            account = mnemonic_to_child_account(self.mnemonic_string, i)
-            parent_address = account['address']
+        self.data_name_dict = {
+            'identity': '身份证号',
+            'name': '姓名',
+            'degree': '学位',
+            'graduate_school': '毕业院校',
+            'academy': '学院',
+            'major': '专业',
+            'start_time': '入学时间',
+            'end_time': '毕业时间',
+            'degree_time': '颁发时间',
+            'cert_num': '证书编号',
+            'authenticator': '校长姓名',
 
-            mnemonic_string = parent_address_to_mnemonic(parent_address)
-            first_child_address = mnemonic_to_child_account(mnemonic_string, 0)['address']
-            self.parent_address_list.append({
-                'parent_address': parent_address,
-                'mnemonic_string': mnemonic_string,
-                'first_child_address': first_child_address,
-                'is_used': "未使用",
-            })
+            'course_name': '课程名称',
+            'course_num': '课程编号',
+            'point': '学分',
+            'score': '分数',
+            'course_time': '考核时间',
+
+            'contest_name': '竞赛名称',
+            'sponsor': '举办单位',
+            'contest_time': '获奖时间',
+            'prize_num': '证书编号',
+            'education': '所在机构',
+        }
+
+        self.trust_address_list = {
+            '0x00b00a69a19eCE6AADff34AaCd20EA96C6563ac9'
+        }
+
+        self.data_type_list = [
+            {
+                'label': "学位信息",
+                'value': "degree",
+            },
+            {
+                'label': "课程信息",
+                'value': "course",
+            },
+            {
+                'label': "竞赛信息",
+                'value': "contest",
+            },
+        ]
+
+        self.verification_result_list = [
+            {
+                'label': "",
+                'value': "both",
+            },
+            {
+                'label': "真实",
+                'value': "true",
+            },
+            {
+                'label': "虚假",
+                'value': "false",
+            },
+        ]
 
     def bind_event(self):
         pass
@@ -170,27 +216,6 @@ class MainWindow(FramelessWindow):
             ['シアワセ', 'aiko', '秘密', '2008', '5:25'],
             ['なんでもないや', 'RADWIMPS', '君の名は。', '2016', '3:16'],
             ['恋をしたのは', 'aiko', '恋をしたのは', '2016', '6:02'],
-            ['シアワセ', 'aiko', '秘密', '2008', '5:25'],
-            ['なんでもないや', 'RADWIMPS', '君の名は。', '2016', '3:16'],
-            ['恋をしたのは', 'aiko', '恋をしたのは', '2016', '6:02'],
-            ['シアワセ', 'aiko', '秘密', '2008', '5:25'],
-            ['なんでもないや', 'RADWIMPS', '君の名は。', '2016', '3:16'],
-            ['恋をしたのは', 'aiko', '恋をしたのは', '2016', '6:02'],
-            ['シアワセ', 'aiko', '秘密', '2008', '5:25'],
-            ['なんでもないや', 'RADWIMPS', '君の名は。', '2016', '3:16'],
-            ['恋をしたのは', 'aiko', '恋をしたのは', '2016', '6:02'],
-            ['シアワセ', 'aiko', '秘密', '2008', '5:25'],
-            ['なんでもないや', 'RADWIMPS', '君の名は。', '2016', '3:16'],
-            ['恋をしたのは', 'aiko', '恋をしたのは', '2016', '6:02'],
-            ['シアワセ', 'aiko', '秘密', '2008', '5:25'],
-            ['なんでもないや', 'RADWIMPS', '君の名は。', '2016', '3:16'],
-            ['恋をしたのは', 'aiko', '恋をしたのは', '2016', '6:02'],
-            ['シアワセ', 'aiko', '秘密', '2008', '5:25'],
-            ['なんでもないや', 'RADWIMPS', '君の名は。', '2016', '3:16'],
-            ['恋をしたのは', 'aiko', '恋をしたのは', '2016', '6:02'],
-            ['シアワセ', 'aiko', '秘密', '2008', '5:25'],
-            ['なんでもないや', 'RADWIMPS', '君の名は。', '2016', '3:16'],
-            ['恋をしたのは', 'aiko', '恋をしたのは', '2016', '6:02'],
         ]
         for i, songInfo in enumerate(songInfos):
             for j in range(5):
@@ -212,7 +237,7 @@ class MainWindow(FramelessWindow):
         encrypt_degree = get_encrypt_dict(degree_dict, child_public_key)
         # decrypt_degree = get_decrypt_dict(encrypt_degree, child_private_key)
         try:
-            tx_hash = self.LRCertContract.store_LRCert(degree_hash, encrypt_degree, child_address)
+            tx_hash = self.LRCertContract.store_LRCert("degree", degree_hash, encrypt_degree, child_address)
             print(tx_hash)
             show_dialog(self, '学位信息上链成功！')
         except Exception as e:
@@ -245,7 +270,7 @@ class MainWindow(FramelessWindow):
             "major": self.ui.dateEditDegree_1.date().toString("yyyy-MM-dd"),
             "start_time": self.ui.dateEditDegree_2.date().toString("yyyy-MM-dd"),
             "end_time": self.ui.dateEditDegree_3.date().toString("yyyy-MM-dd"),
-            "time": self.ui.LineEditDegree_6.text(),
+            "degree_time": self.ui.LineEditDegree_6.text(),
             "cert_num": self.ui.LineEditDegree_7.text(),
             "authenticator": self.ui.LineEditDegree_8.text(),
         }
@@ -265,7 +290,7 @@ class MainWindow(FramelessWindow):
         encrypt_course = get_encrypt_dict(course_dict, child_public_key)
         # decrypt_course = get_decrypt_dict(course_dict, child_private_key)
         try:
-            tx_hash = self.LRCertContract.store_LRCert(course_hash, encrypt_course, child_address)
+            tx_hash = self.LRCertContract.store_LRCert("course", course_hash, encrypt_course, child_address)
             print(tx_hash)
             show_dialog(self, '课程信息上链成功！')
         except Exception as e:
@@ -298,7 +323,7 @@ class MainWindow(FramelessWindow):
             "course_num": self.ui.LineEditCourse_7.text(),
             "point": self.ui.LineEditCourse_8.text(),
             "score": self.ui.LineEditCourse_9.text(),
-            "time": self.ui.dateEditCourse_1.date().toString("yyyy-MM-dd"),
+            "course_time": self.ui.dateEditCourse_1.date().toString("yyyy-MM-dd"),
         }
 
     def contest_upload_blockchain(self):
@@ -316,7 +341,7 @@ class MainWindow(FramelessWindow):
         encrypt_contest = get_encrypt_dict(contest_dict, child_public_key)
         # decrypt_contest = get_decrypt_dict(contest_dict, child_private_key)
         try:
-            tx_hash = self.LRCertContract.store_LRCert(contest_hash, encrypt_contest, child_address)
+            tx_hash = self.LRCertContract.store_LRCert("contest", contest_hash, encrypt_contest, child_address)
             print(tx_hash)
             show_dialog(self, '竞赛信息上链成功！')
         except Exception as e:
@@ -341,21 +366,110 @@ class MainWindow(FramelessWindow):
             "name": self.ui.LineEditCourse_2.text(),
             "contest_name": self.ui.LineEditCourse_3.text(),
             "sponsor": self.ui.LineEditCourse_4.text(),
-            "time": self.ui.dateEditCourse_1.date().toString("yyyy-MM-dd"),
+            "contest_time": self.ui.dateEditCourse_1.date().toString("yyyy-MM-dd"),
             "prize_num": self.ui.LineEditCourse_5.text(),
             "education": self.ui.LineEditCourse_6.text(),
         }
 
+    def init_query_page(self):
+        data_type_items = []
+        for data_type in self.data_type_list:
+            data_type_items.append(data_type['label'])
+        self.ui.ComboBoxDataType.addItems(data_type_items)
+
+        verification_result_items = []
+        for verification_result in self.verification_result_list:
+            verification_result_items.append(verification_result['label'])
+        self.ui.ComboBoxVerificationResult.addItems(verification_result_items)
+
+        self.ui.PushButtonQuery.clicked.connect(self.query_blockchain_data)
+        self.ui.ComboBoxDataType.currentIndexChanged.connect(self.select_blockchain_data)
+        self.ui.ComboBoxVerificationResult.currentIndexChanged.connect(self.select_blockchain_data)
+
+        self.select_blockchain_data()
+
+    def select_blockchain_data(self):
+        date_type_index = self.ui.ComboBoxDataType.currentIndex()
+        date_type = self.data_type_list[date_type_index]['value']
+        select_date_type_list = []
+        if date_type == "both":
+            for value in self.data_type_list:
+                select_date_type_list.append(value['value'])
+        else:
+            select_date_type_list.append(date_type)
+
+        verification_result_index = self.ui.ComboBoxVerificationResult.currentIndex()
+        verification_result = self.verification_result_list[verification_result_index]['value']
+        select_verification_result_list = []
+        if verification_result == "both":
+            for value in self.verification_result_list:
+                select_verification_result_list.append(value['value'])
+        else:
+            select_verification_result_list.append(verification_result)
+
+        data_list = []
+        for parent_address in self.parent_address_list:
+            for child_address in parent_address['child_address_list']:
+                if child_address['data_type'] in select_date_type_list \
+                        and child_address['verification_result'] in select_verification_result_list:
+                    data_list.append(child_address)
+
+        row = len(data_list)
+        column = 0
+        header_label_list = []
+        header_label_name_list = []
+        for i, data in enumerate(data_list):
+            for key in data['decrypt_dict'].keys():
+                header_label_list.append(key)
+                header_label_name_list.append(self.data_name_dict[key])
+                column += 1
+            break
+
+        table = self.ui.TableWidgetQuery
+        table.setBorderVisible(True)
+        table.setBorderRadius(8)
+        table.setWordWrap(False)
+        table.setRowCount(row)
+        table.setColumnCount(column)
+        table.setHorizontalHeaderLabels(header_label_name_list)
+
+        for i, data in enumerate(data_list):
+            for j, key in enumerate(header_label_list):
+                item = QTableWidgetItem(data['decrypt_dict'][key])
+                if data['verification_result'] == "true":
+                    item.setBackground(QColor(208, 255, 208))
+                else:
+                    item.setBackground(QColor(255, 208, 208))
+                table.setItem(i, j, item)
+
+    def query_blockchain_data(self):
+        end_point_index = self.ui.ComboBoxEndPoint.currentIndex()
+        self.comboBoxEndPointChanged(end_point_index)
+        self.select_blockchain_data()
+
     def init_mine_page(self):
-        items = []
+        endpoint_items = []
         for endpoint in self.endpoint_list:
-            items.append(endpoint['label'])
-        self.ui.ComboBoxEndPoint.addItems(items)
+            endpoint_items.append(endpoint['label'])
+        self.ui.ComboBoxEndPoint.addItems(endpoint_items)
         self.ui.ComboBoxEndPoint.setCurrentIndex(1)
         self.ui.ComboBoxEndPoint.currentIndexChanged.connect(self.comboBoxEndPointChanged)
         self.comboBoxEndPointChanged(1)
 
     def comboBoxEndPointChanged(self, index):
+        self.parent_address_list = []
+        for i in range(5):
+            account = mnemonic_to_child_account(self.mnemonic_string, i)
+            parent_address = account['address']
+
+            mnemonic_string = parent_address_to_mnemonic(parent_address)
+            self.parent_address_list.append({
+                'parent_address': parent_address,
+                'mnemonic_string': mnemonic_string,
+                'child_address_list': [],
+                'next_index': 0,
+            })
+
         self.endpoint_uri = self.endpoint_list[index]['uri']
         self.contract_address = self.endpoint_list[index]['contract_address']
         self.w3 = Web3(Web3.HTTPProvider(self.endpoint_uri))
@@ -367,23 +481,66 @@ class MainWindow(FramelessWindow):
         self.balance = str(Web3.from_wei(self.w3.eth.get_balance(self.address), 'ether'))
         self.ui.SubtitleLabelAddress.setText(self.address)
         self.ui.SubtitleLabelBalance.setText(self.balance)
-        for index, parent_address in enumerate(self.parent_address_list):
-            flag = self.check_address_is_used(parent_address['first_child_address'])
-            if flag is False:
-                break
-            self.parent_address_list[index]['is_used'] = "已使用"
+        for parent_address in self.parent_address_list:
+            while True:
+                next_index = parent_address['next_index']
+                mnemonic_string = parent_address['mnemonic_string']
+                child_account = mnemonic_to_child_account(mnemonic_string, next_index)
+                child_private_key = child_account['private_key']
+                child_address = child_account['address']
+
+                res = self.LRCertContract.get_LRCert2(child_address)
+                if len(res) == 0:
+                    break
+                data = {
+                    'from_address': res[0][0],
+                    'data_type': res[0][1],
+                    'encrypt_string': res[0][2],
+                    'decrypt_dict': {},
+                    'hash': res[0][3],
+                }
+                decrypt_dict = get_decrypt_dict(data['encrypt_string'], child_private_key)
+                data['decrypt_dict'] = decrypt_dict
+                if data['from_address'] in self.trust_address_list:
+                    verification_result = "true"
+                else:
+                    verification_result = "false"
+                parent_address['child_address_list'].append({
+                    'address': child_address,
+                    'from_address': data['from_address'],
+                    'data_type': data['data_type'],
+                    'decrypt_dict': data['decrypt_dict'],
+                    'hash': data['hash'],
+                    'verification_result': verification_result,
+                })
+                parent_address['next_index'] = next_index + 1
+
         table = self.ui.TableWidgetAddress
         table.setBorderVisible(True)
         table.setBorderRadius(8)
         table.setWordWrap(False)
         table.setRowCount(len(self.parent_address_list))
+        table.setColumnCount(2)
         table.setColumnWidth(0, 400)
-        # table.setColumnWidth(1, 100)
-        # table.setColumnCount(2)
-        # table.setHorizontalHeaderLabels(['学生身份标识', '使用情况'])
+        table.setColumnWidth(1, 240)
+        table.setHorizontalHeaderLabels(['学生身份标识', '使用情况'])
         for i, parent_address in enumerate(self.parent_address_list):
-            table.setItem(i, 0, QTableWidgetItem(parent_address['parent_address']))
-            table.setItem(i, 1, QTableWidgetItem(parent_address['is_used']))
+            if parent_address['next_index'] == 0:
+                item = QTableWidgetItem(parent_address['parent_address'])
+                item.setBackground(QColor(255, 208, 208))
+                table.setItem(i, 0, item)
+                item = QTableWidgetItem("未使用")
+                item.setBackground(QColor(255, 208, 208))
+                table.setItem(i, 1, item)
+            else:
+                item = QTableWidgetItem(parent_address['parent_address'])
+                item.setBackground(QColor(208, 255, 208))
+                table.setItem(i, 0, item)
+                item = QTableWidgetItem("已使用")
+                item.setBackground(QColor(208, 255, 208))
+                table.setItem(i, 1, item)
+            # button = QPushButton("按钮")
+            # table.setCellWidget(i, 2, button)
 
     def get_next_child_account(self, mnemonic_string):
         index = 0

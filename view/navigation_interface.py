@@ -31,17 +31,24 @@ class NavigationInterface(FNavigationInterface):
         # )
         self.addItem(
             routeKey=self.parent().ui.stackedWidget.widget(2).objectName(),
-            icon=FluentIcon.HOME,
-            text='我的',
-            tooltip='我的',
+            icon=FluentIcon.SEARCH,
+            text='查询',
+            tooltip='查询',
             onClick=lambda: self.index_changed.emit(2),
-            position=NavigationItemPosition.BOTTOM
         )
         self.addItem(
             routeKey=self.parent().ui.stackedWidget.widget(3).objectName(),
+            icon=FluentIcon.HOME,
+            text='我的',
+            tooltip='我的',
+            onClick=lambda: self.index_changed.emit(3),
+            position=NavigationItemPosition.BOTTOM
+        )
+        self.addItem(
+            routeKey=self.parent().ui.stackedWidget.widget(4).objectName(),
             icon=FluentIcon.SETTING,
             text='设置',
             tooltip='设置',
-            onClick=lambda: self.index_changed.emit(3),
+            onClick=lambda: self.index_changed.emit(4),
             position=NavigationItemPosition.BOTTOM
         )

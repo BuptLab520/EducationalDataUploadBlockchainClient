@@ -74,11 +74,11 @@ def get_encrypt_dict(dict, public_key):
     encrypt_dict = encrypt_dict.hex()
     return encrypt_dict
 
-def get_decrypt_dict(encrypt_dict, private_key):
+def get_decrypt_dict(encrypt_string, private_key):
     if private_key[:2] != "0x":
         private_key = "0x" + private_key
-    encrypt_dict = bytes.fromhex(encrypt_dict)
-    decrypt_dict = decrypt(private_key, encrypt_dict)
-    decrypt_dict = decrypt_dict.decode('utf-8')
+    encrypt_bytes = bytes.fromhex(encrypt_string)
+    encrypt_bytes = decrypt(private_key, encrypt_bytes)
+    decrypt_dict = encrypt_bytes.decode('utf-8')
     decrypt_dict = json.loads(decrypt_dict)
     return decrypt_dict

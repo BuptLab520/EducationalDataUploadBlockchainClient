@@ -15,6 +15,12 @@ class LRCertContract:
 			{
 				"indexed": False,
 				"internalType": "string",
+				"name": "DataType",
+				"type": "string"
+			},
+			{
+				"indexed": False,
+				"internalType": "string",
 				"name": "LRHash",
 				"type": "string"
 			},
@@ -46,29 +52,6 @@ class LRCertContract:
 				"internalType": "string",
 				"name": "LRHash",
 				"type": "string"
-			},
-			{
-				"internalType": "string",
-				"name": "EncryptLR",
-				"type": "string"
-			},
-			{
-				"internalType": "string",
-				"name": "LearnSign",
-				"type": "string"
-			}
-		],
-		"name": "StoreLRCert",
-		"outputs": [],
-		"stateMutability": "nonpayable",
-		"type": "function"
-	},
-	{
-		"inputs": [
-			{
-				"internalType": "string",
-				"name": "LRHash",
-				"type": "string"
 			}
 		],
 		"name": "GetLRCert1",
@@ -79,6 +62,11 @@ class LRCertContract:
 						"internalType": "address",
 						"name": "FromAddress",
 						"type": "address"
+					},
+					{
+						"internalType": "string",
+						"name": "DataType",
+						"type": "string"
 					},
 					{
 						"internalType": "string",
@@ -118,6 +106,11 @@ class LRCertContract:
 					},
 					{
 						"internalType": "string",
+						"name": "DataType",
+						"type": "string"
+					},
+					{
+						"internalType": "string",
 						"name": "EncryptLR",
 						"type": "string"
 					},
@@ -134,6 +127,34 @@ class LRCertContract:
 		],
 		"stateMutability": "view",
 		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "string",
+				"name": "DataType",
+				"type": "string"
+			},
+			{
+				"internalType": "string",
+				"name": "LRHash",
+				"type": "string"
+			},
+			{
+				"internalType": "string",
+				"name": "EncryptLR",
+				"type": "string"
+			},
+			{
+				"internalType": "string",
+				"name": "LearnSign",
+				"type": "string"
+			}
+		],
+		"name": "StoreLRCert",
+		"outputs": [],
+		"stateMutability": "nonpayable",
+		"type": "function"
 	}
 ]
         self.w3 = Web3(Web3.HTTPProvider(endpoint_uri))
@@ -145,8 +166,8 @@ class LRCertContract:
         # print(self.account.address)
         # print(self.w3.eth.accounts)
 
-    def store_LRCert(self, LRHash, EncryptLR, LearnSign):
-        hash = self.contract.functions.StoreLRCert(LRHash, EncryptLR, LearnSign).transact()
+    def store_LRCert(self, DataType, LRHash, EncryptLR, LearnSign):
+        hash = self.contract.functions.StoreLRCert(DataType, LRHash, EncryptLR, LearnSign).transact()
         return hash
 
     def get_LRCert1(self, LRHash):
