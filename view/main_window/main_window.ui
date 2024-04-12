@@ -76,7 +76,7 @@
        <item>
         <widget class="QStackedWidget" name="registerStackedWidget">
          <property name="currentIndex">
-          <number>1</number>
+          <number>0</number>
          </property>
          <widget class="QWidget" name="register_degree_page">
           <widget class="StrongBodyLabel" name="StrongBodyLabel_16">
@@ -278,7 +278,7 @@
           <widget class="PushButton" name="DegreeRegisterButton">
            <property name="geometry">
             <rect>
-             <x>330</x>
+             <x>240</x>
              <y>440</y>
              <width>102</width>
              <height>32</height>
@@ -438,6 +438,19 @@
             <string>计算机科学与技术</string>
            </property>
           </widget>
+          <widget class="PushButton" name="DegreeBatchRegisterButton">
+           <property name="geometry">
+            <rect>
+             <x>360</x>
+             <y>440</y>
+             <width>161</width>
+             <height>32</height>
+            </rect>
+           </property>
+           <property name="text">
+            <string>Excel导入并批量上链</string>
+           </property>
+          </widget>
          </widget>
          <widget class="QWidget" name="register_course_page">
           <widget class="LineEdit" name="LineEditCourse_1">
@@ -573,7 +586,7 @@
           <widget class="PushButton" name="CourseRegisterButton">
            <property name="geometry">
             <rect>
-             <x>330</x>
+             <x>240</x>
              <y>440</y>
              <width>102</width>
              <height>32</height>
@@ -759,6 +772,19 @@
             <string>计算机学院</string>
            </property>
           </widget>
+          <widget class="PushButton" name="CourseBatchRegisterButton">
+           <property name="geometry">
+            <rect>
+             <x>360</x>
+             <y>440</y>
+             <width>161</width>
+             <height>32</height>
+            </rect>
+           </property>
+           <property name="text">
+            <string>Excel导入并批量上链</string>
+           </property>
+          </widget>
          </widget>
          <widget class="QWidget" name="register_contest_page">
           <widget class="StrongBodyLabel" name="StrongBodyLabel_40">
@@ -920,7 +946,7 @@
           <widget class="PushButton" name="ContestRegisterButton">
            <property name="geometry">
             <rect>
-             <x>330</x>
+             <x>240</x>
              <y>440</y>
              <width>102</width>
              <height>32</height>
@@ -1002,6 +1028,19 @@
             <string>姓名：</string>
            </property>
           </widget>
+          <widget class="PushButton" name="ContestBatchRegisterButton">
+           <property name="geometry">
+            <rect>
+             <x>360</x>
+             <y>440</y>
+             <width>161</width>
+             <height>32</height>
+            </rect>
+           </property>
+           <property name="text">
+            <string>Excel导入并批量上链</string>
+           </property>
+          </widget>
          </widget>
         </widget>
        </item>
@@ -1016,73 +1055,47 @@
         <rect>
          <x>60</x>
          <y>110</y>
-         <width>721</width>
+         <width>691</width>
          <height>401</height>
         </rect>
        </property>
       </widget>
      </widget>
-     <widget class="QWidget" name="page">
+     <widget class="QWidget" name="query_page">
       <widget class="PushButton" name="PushButtonQuery">
        <property name="geometry">
         <rect>
-         <x>640</x>
+         <x>660</x>
          <y>50</y>
-         <width>102</width>
+         <width>91</width>
          <height>32</height>
         </rect>
        </property>
        <property name="text">
-        <string>查询</string>
+        <string>数据更新</string>
        </property>
       </widget>
-      <widget class="ComboBox" name="ComboBoxDataType">
+      <widget class="ComboBox" name="ComboBoxDataType_1">
        <property name="geometry">
         <rect>
-         <x>150</x>
+         <x>110</x>
          <y>50</y>
-         <width>161</width>
+         <width>111</width>
          <height>32</height>
         </rect>
        </property>
       </widget>
-      <widget class="SubtitleLabel" name="SubtitleLabel_4">
+      <widget class="ComboBox" name="ComboBoxVerificationResult_1">
        <property name="geometry">
         <rect>
-         <x>50</x>
+         <x>310</x>
          <y>50</y>
-         <width>101</width>
-         <height>32</height>
-        </rect>
-       </property>
-       <property name="text">
-        <string>数据类型:</string>
-       </property>
-      </widget>
-      <widget class="ComboBox" name="ComboBoxVerificationResult">
-       <property name="geometry">
-        <rect>
-         <x>440</x>
-         <y>50</y>
-         <width>161</width>
+         <width>111</width>
          <height>32</height>
         </rect>
        </property>
       </widget>
-      <widget class="SubtitleLabel" name="SubtitleLabel_5">
-       <property name="geometry">
-        <rect>
-         <x>340</x>
-         <y>50</y>
-         <width>101</width>
-         <height>32</height>
-        </rect>
-       </property>
-       <property name="text">
-        <string>验证结果:</string>
-       </property>
-      </widget>
-      <widget class="TableWidget" name="TableWidgetQuery">
+      <widget class="TableWidget" name="TableWidgetQuery1">
        <property name="geometry">
         <rect>
          <x>50</x>
@@ -1092,8 +1105,228 @@
         </rect>
        </property>
       </widget>
+      <widget class="QTableWidget" name="TableWidgetQuery">
+       <property name="geometry">
+        <rect>
+         <x>50</x>
+         <y>120</y>
+         <width>691</width>
+         <height>391</height>
+        </rect>
+       </property>
+      </widget>
+      <widget class="StrongBodyLabel" name="StrongBodyLabel">
+       <property name="geometry">
+        <rect>
+         <x>40</x>
+         <y>50</y>
+         <width>71</width>
+         <height>32</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>数据类型:</string>
+       </property>
+      </widget>
+      <widget class="StrongBodyLabel" name="StrongBodyLabel_2">
+       <property name="geometry">
+        <rect>
+         <x>240</x>
+         <y>50</y>
+         <width>71</width>
+         <height>32</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>验证结果:</string>
+       </property>
+      </widget>
+      <widget class="StrongBodyLabel" name="StrongBodyLabel_3">
+       <property name="geometry">
+        <rect>
+         <x>440</x>
+         <y>50</y>
+         <width>71</width>
+         <height>32</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>模糊查询：</string>
+       </property>
+      </widget>
+      <widget class="LineEdit" name="LineEdit">
+       <property name="geometry">
+        <rect>
+         <x>510</x>
+         <y>50</y>
+         <width>131</width>
+         <height>33</height>
+        </rect>
+       </property>
+      </widget>
      </widget>
-     <widget class="QWidget" name="home_page">
+     <widget class="QWidget" name="share_page">
+      <widget class="QTableWidget" name="TableWidgetShare">
+       <property name="geometry">
+        <rect>
+         <x>50</x>
+         <y>120</y>
+         <width>691</width>
+         <height>391</height>
+        </rect>
+       </property>
+      </widget>
+      <widget class="StrongBodyLabel" name="StrongBodyLabel_5">
+       <property name="geometry">
+        <rect>
+         <x>30</x>
+         <y>50</y>
+         <width>71</width>
+         <height>32</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>数据类型:</string>
+       </property>
+      </widget>
+      <widget class="StrongBodyLabel" name="StrongBodyLabel_6">
+       <property name="geometry">
+        <rect>
+         <x>230</x>
+         <y>50</y>
+         <width>71</width>
+         <height>32</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>验证结果:</string>
+       </property>
+      </widget>
+      <widget class="ComboBox" name="ComboBoxDataType_2">
+       <property name="geometry">
+        <rect>
+         <x>100</x>
+         <y>50</y>
+         <width>111</width>
+         <height>32</height>
+        </rect>
+       </property>
+      </widget>
+      <widget class="PushButton" name="PushButtonShare">
+       <property name="geometry">
+        <rect>
+         <x>650</x>
+         <y>50</y>
+         <width>111</width>
+         <height>32</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>生成共享存证</string>
+       </property>
+      </widget>
+      <widget class="ComboBox" name="ComboBoxVerificationResult_2">
+       <property name="geometry">
+        <rect>
+         <x>300</x>
+         <y>50</y>
+         <width>111</width>
+         <height>32</height>
+        </rect>
+       </property>
+      </widget>
+      <widget class="StrongBodyLabel" name="StrongBodyLabel_4">
+       <property name="geometry">
+        <rect>
+         <x>430</x>
+         <y>50</y>
+         <width>71</width>
+         <height>32</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>模糊查询：</string>
+       </property>
+      </widget>
+      <widget class="LineEdit" name="LineEdit_2">
+       <property name="geometry">
+        <rect>
+         <x>500</x>
+         <y>50</y>
+         <width>131</width>
+         <height>33</height>
+        </rect>
+       </property>
+      </widget>
+     </widget>
+     <widget class="QWidget" name="page">
+      <widget class="LineEdit" name="LineEditLearnSign">
+       <property name="geometry">
+        <rect>
+         <x>270</x>
+         <y>130</y>
+         <width>371</width>
+         <height>33</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>0x807D458F112a2736572360c7d67Dc0008Cf4668F</string>
+       </property>
+      </widget>
+      <widget class="SubtitleLabel" name="SubtitleLabel_4">
+       <property name="geometry">
+        <rect>
+         <x>150</x>
+         <y>130</y>
+         <width>119</width>
+         <height>33</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>共享存证ID：</string>
+       </property>
+      </widget>
+      <widget class="SubtitleLabel" name="SubtitleLabel_5">
+       <property name="geometry">
+        <rect>
+         <x>150</x>
+         <y>180</y>
+         <width>119</width>
+         <height>33</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>验证码：</string>
+       </property>
+      </widget>
+      <widget class="LineEdit" name="LineEditVerificationCode">
+       <property name="geometry">
+        <rect>
+         <x>270</x>
+         <y>180</y>
+         <width>371</width>
+         <height>33</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>04b263</string>
+       </property>
+      </widget>
+      <widget class="PushButton" name="PushButtonFindAndVerify">
+       <property name="geometry">
+        <rect>
+         <x>340</x>
+         <y>250</y>
+         <width>102</width>
+         <height>32</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>查找并验证</string>
+       </property>
+      </widget>
+     </widget>
+     <widget class="QWidget" name="mine_page">
       <property name="styleSheet">
        <string notr="true"/>
       </property>
@@ -1177,33 +1410,26 @@
         <rect>
          <x>60</x>
          <y>200</y>
-         <width>231</width>
+         <width>141</width>
          <height>32</height>
         </rect>
        </property>
        <property name="text">
-        <string>学生身份标识使用情况：</string>
+        <string>父身份标识：</string>
        </property>
       </widget>
-      <widget class="TableWidget" name="TableWidgetAddress">
+      <widget class="LineEdit" name="LearnSignLineEdit">
        <property name="geometry">
         <rect>
-         <x>60</x>
-         <y>250</y>
-         <width>671</width>
-         <height>221</height>
+         <x>200</x>
+         <y>200</y>
+         <width>371</width>
+         <height>33</height>
         </rect>
        </property>
-       <column>
-        <property name="text">
-         <string>学生身份标识</string>
-        </property>
-       </column>
-       <column>
-        <property name="text">
-         <string>使用情况</string>
-        </property>
-       </column>
+       <property name="text">
+        <string/>
+       </property>
       </widget>
      </widget>
      <widget class="QWidget" name="setting_page">

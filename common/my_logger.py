@@ -13,6 +13,18 @@ class MyLogger:
         self.logger = logger
         self.logger.remove()
         # 添加控制台输出的格式,sys.stdout为输出到屏幕;关于这些配置还需要自定义请移步官网查看相关参数说明
+        if not sys.stdout:
+            class FakeStdOut:
+                def __init__(self, filename="sys.log"):
+                    self.log = open(filename, "a")
+                def write(self, message):
+                    # 我这里把原本打印到控制台的内容，写到了sys.log文件中，也可以不写直接pass
+                    self.log.write(message)
+                def flush(self):
+                    pass
+                def isatty(self):
+                    return True
+            sys.stdout = FakeStdOut()
         self.logger.add(sys.stdout,
                         format="<green>{time:YYYY-MM-DD HH:mm:ss}</green> | "  # 颜色>时间
                                "{process.name} | "  # 进程名

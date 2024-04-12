@@ -1,13 +1,18 @@
 import binascii
+import copy
 import hashlib
 import json
 import pickle
 from typing import Optional
 
+from cryptography.fernet import Fernet
 from eth_account import Account
 from hdwallet import HDWallet
 from mnemonic import Mnemonic
 from ecies import encrypt, decrypt
+
+from common.aes import generate_key
+
 
 def parent_address_to_mnemonic(parent_address):
     hash_object = hashlib.md5(parent_address.encode('utf-8'))
@@ -40,6 +45,17 @@ def get_list_hash(list):
     concatenated_string = ''.join(hashed_strings)
     list_hash = hashlib.sha256(concatenated_string.encode()).hexdigest()
     return list_hash
+
+def get_dict_hash(dict):
+    hashed_strings = []
+    for field in dict.values():
+        if len(field) == 64:
+            hashed_strings.append(field)
+        else:
+            hashed_strings.append(hashlib.sha256(field.encode()).hexdigest())
+    concatenated_string = ''.join(hashed_strings)
+    dict_hash = hashlib.sha256(concatenated_string.encode()).hexdigest()
+    return dict_hash
 
 def pow_mod(x, y, z):
     "Calculate (x ** y) % z efficiently"
@@ -82,3 +98,35 @@ def get_decrypt_dict(encrypt_string, private_key):
     decrypt_dict = encrypt_bytes.decode('utf-8')
     decrypt_dict = json.loads(decrypt_dict)
     return decrypt_dict
+
+def get_hide_data(data, fields):
+    hide_data = {}
+    for field in fields.keys():
+        if fields[field]['is_selected'] is True:
+            hide_data[field] = hashlib.sha256(data[field].encode()).hexdigest()
+        else:
+            hide_data[field] = data[field]
+    return hide_data
+
+def get_encrypt_hide_data_list(hide_data_list, verification_code):
+    key = generate_key(verification_code)
+    encrypt_hide_data_list = []
+    for hide_data in hide_data_list:
+        f = Fernet(key)
+        hide_data_bytes = json.dumps(hide_data).encode('utf-8')
+        encrypt_hide_data_bytes = f.encrypt(hide_data_bytes)
+        encrypt_hide_data_string = encrypt_hide_data_bytes.hex()
+        encrypt_hide_data_list.append(encrypt_hide_data_string)
+    return encrypt_hide_data_list
+
+def get_decrypt_hide_data_list(encrypt_hide_data_list, verification_code):
+    key = generate_key(verification_code)
+    decrypt_hide_data_list = []
+    for encrypt_hide_data in encrypt_hide_data_list:
+        f = Fernet(key)
+        encrypt_hide_data_bytes = bytes.fromhex(encrypt_hide_data)
+        decrypt_hide_data_bytes = f.decrypt(encrypt_hide_data_bytes)
+        decrypt_hide_data_dict = decrypt_hide_data_bytes.decode('utf-8')
+        decrypt_hide_data_dict = json.loads(decrypt_hide_data_dict)
+        decrypt_hide_data_list.append(decrypt_hide_data_dict)
+    return decrypt_hide_data_list

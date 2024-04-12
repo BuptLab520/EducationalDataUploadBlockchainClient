@@ -8,3 +8,4 @@ os.system("pyside6-uic view/main_window/main_window.ui -o view/main_window/ui_ma
 os.system("pyside6-uic view/restore_wallet/restore_wallet.ui -o view/restore_wallet/ui_restore_wallet.py")  # 编译ui文件
 os.system("pyside6-uic view/welcome/welcome.ui -o view/welcome/ui_welcome.py")  # 编译ui文件
 os.system("pyside6-uic view/create_wallet/create_wallet.ui -o view/create_wallet/ui_create_wallet.py")  # 编译ui文件
+os.system("pyside6-uic view/share/share.ui -o view/share/ui_share.py")  # 编译ui文件

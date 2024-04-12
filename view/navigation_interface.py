@@ -13,7 +13,7 @@ class NavigationInterface(FNavigationInterface):
         self.__init_option()
 
     def __init_option(self):
-        self.setExpandWidth(100)
+        self.setExpandWidth(135)
         self.addItem(
             routeKey=self.parent().ui.stackedWidget.widget(0).objectName(),
             # icon=FluentIcon.LABEL,
@@ -38,17 +38,31 @@ class NavigationInterface(FNavigationInterface):
         )
         self.addItem(
             routeKey=self.parent().ui.stackedWidget.widget(3).objectName(),
-            icon=FluentIcon.HOME,
-            text='我的',
-            tooltip='我的',
+            icon=FluentIcon.SHARE,
+            text='共享',
+            tooltip='共享',
             onClick=lambda: self.index_changed.emit(3),
-            position=NavigationItemPosition.BOTTOM
         )
         self.addItem(
             routeKey=self.parent().ui.stackedWidget.widget(4).objectName(),
+            icon=FluentIcon.COMPLETED,
+            text='验证',
+            tooltip='验证',
+            onClick=lambda: self.index_changed.emit(4),
+        )
+        self.addItem(
+            routeKey=self.parent().ui.stackedWidget.widget(5).objectName(),
+            icon=FluentIcon.HOME,
+            text='我的',
+            tooltip='我的',
+            onClick=lambda: self.index_changed.emit(5),
+            position=NavigationItemPosition.BOTTOM
+        )
+        self.addItem(
+            routeKey=self.parent().ui.stackedWidget.widget(6).objectName(),
             icon=FluentIcon.SETTING,
             text='设置',
             tooltip='设置',
-            onClick=lambda: self.index_changed.emit(4),
+            onClick=lambda: self.index_changed.emit(6),
             position=NavigationItemPosition.BOTTOM
         )
