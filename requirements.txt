@@ -5,3 +5,5 @@ pycryptodome
 nuitka
 darkdetect~=0.8.0
 imageio
+hdwallet
+web3

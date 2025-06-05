@@ -16,8 +16,8 @@ class NavigationInterface(FNavigationInterface):
         self.setExpandWidth(135)
         self.addItem(
             routeKey=self.parent().ui.stackedWidget.widget(0).objectName(),
-            # icon=FluentIcon.LABEL,
-            icon=MyIcon.UPLOAD_BLOCKCHAIN,
+            icon=FluentIcon.LABEL,
+            # icon=MyIcon.UPLOAD_BLOCKCHAIN,
             text='上链',
             tooltip='上链',
             onClick=lambda: self.index_changed.emit(0),

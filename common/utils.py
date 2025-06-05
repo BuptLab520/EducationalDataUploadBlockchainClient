@@ -68,14 +68,14 @@ def pow_mod(x, y, z):
     return number
 
 def get_uncompressed_key(compressed_key):
-    Pcurve = 2 ** 256 - 2 ** 32 - 2 ** 9 - 2 ** 8 - 2 ** 7 - 2 ** 6 - 2 ** 4 - 1
+    Pcurve = 2**256 - 2**32 - 2**9 - 2**8 - 2**7 - 2**6 - 2**4 -1
 
     y_parity = int(compressed_key[:2]) - 2
     x = int(compressed_key[2:], 16)
 
     a = (pow_mod(x, 3, Pcurve) + 7) % Pcurve
 
-    y = pow_mod(a, (Pcurve + 1) // 4, Pcurve)
+    y = pow_mod(a, (Pcurve+1)//4, Pcurve)
 
     if y % 2 != y_parity:
         y = -y % Pcurve
@@ -83,8 +83,35 @@ def get_uncompressed_key(compressed_key):
     uncompressed_key = '04{:x}{:x}'.format(x, y)
     return uncompressed_key
 
+def decompress_public_key(compressed_key):
+    # Remove the 0x prefix if present
+    if compressed_key.startswith('0x'):
+        compressed_key = compressed_key[2:]
+
+    # Decode the compressed public key
+    compressed_key_bytes = bytes.fromhex(compressed_key)
+    prefix = int(compressed_key_bytes[0])
+    x = int.from_bytes(compressed_key_bytes[1:], byteorder='big')
+
+    # y^2 = x^3 + 7 (secp256k1 curve parameters for Ethereum)
+    p = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEFFFFFC2F
+    a = 0
+    b = 7
+
+    y_square = (x**3 + a*x + b) % p
+    y = pow(y_square, (p + 1) // 4, p)
+
+    if (y % 2) != prefix % 2:
+        y = p - y
+
+    # Encode the uncompressed public key
+    uncompressed_key = b'\x04' + x.to_bytes(32, byteorder='big') + y.to_bytes(32, byteorder='big')
+
+    return uncompressed_key.hex()
+
+
 def get_encrypt_dict(dict, public_key):
-    public_key = "0x" + get_uncompressed_key(public_key)
+    public_key = "0x" + decompress_public_key(public_key)
     dict_bytes = json.dumps(dict).encode('utf-8')
     encrypt_dict = encrypt(public_key, dict_bytes)
     encrypt_dict = encrypt_dict.hex()
