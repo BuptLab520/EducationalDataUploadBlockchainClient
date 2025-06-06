@@ -2,6 +2,7 @@ import time
 from functools import partial
 import qrcode  # 添加二维码生成库
 from io import BytesIO  # 用于内存中处理图片
+import json
 
 from PIL import Image
 from pyzbar.pyzbar import decode
@@ -89,24 +90,28 @@ class MainWindow(FramelessWindow):
 
         # 配置项初始化：节点列表（区块链名称、节点uri、合约地址）
         self.endpoint_list = [
-            {
-                'uri': 'https://eth-sepolia.g.alchemy.com/v2/S8F7dBiiLj3g-jdoMTSfWvNwiCkDQvog',
-                'label': '以太坊测试网Sepolia',
-                'le_contract_address': '0xD762EE0F7C0298F122dB505768e830265b1A12C1',
-                'se_contract_address': '0x8F4c782F3449E32A73480d937EcA94fC04a6D480',
-            },
+            # {
+            #     'uri': 'https://eth-sepolia.g.alchemy.com/v2/S8F7dBiiLj3g-jdoMTSfWvNwiCkDQvog',
+            #     'label': '以太坊测试网Sepolia',
+            #     'le_contract_address': '0xD762EE0F7C0298F122dB505768e830265b1A12C1',
+            #     'se_contract_address': '0x8F4c782F3449E32A73480d937EcA94fC04a6D480',
+            # },
             {
                 'uri': 'http://127.0.0.1:8545',
                 'label': '以太坊本地测试网',
-                'le_contract_address': '0x7BB7D3019dbdBCcFc9b515F502826B9dC84f9149',
-                'se_contract_address': '0x1d5f9B36ee42A12B94aD5924dd3Aa1272E5f09e5',
+                'le_contract_address': '0x0CA52b9B9c5f5C8b82CE1B962ab79Bc16dbFEb5C',
+                'se_contract_address': '0xB662970e0275f2375376d88dF663E2ae9385d2D0',
             },
         ]
 
-        # 各个教育机构的官网域名列表
-        self.domain_list = [
-            'www.buptoj.top',
-        ]
+        # 从config.json中读取域名列表
+        try:
+            with open('config.json', 'r', encoding='utf-8') as f:
+                config = json.load(f)
+                self.domain_list = config.get('domain_list', [])
+        except Exception as e:
+            logger.error(f"读取域名列表失败: {e}")
+            self.domain_list = []
 
         self.trust_address_list = {}
 
@@ -316,8 +321,8 @@ class MainWindow(FramelessWindow):
                         'width': 140,
                         'is_selected': False,
                     },
-                    'education': {
-                        'name': '所在机构',
+                    'award_level': {
+                        'name': '获奖等级',
                         'width': 110,
                         'is_selected': False,
                     },
@@ -571,7 +576,7 @@ class MainWindow(FramelessWindow):
             "sponsor": self.ui.LineEditContest_4.text(),
             "contest_time": self.ui.dateEditContest_1.date().toString("yyyy-MM-dd"),
             "prize_num": self.ui.LineEditContest_5.text(),
-            "education": self.ui.LineEditContest_6.text(),
+            "award_level": self.ui.LineEditContest_6.text(),
         }
 
     def init_query_page(self):
@@ -1063,10 +1068,10 @@ class MainWindow(FramelessWindow):
         for endpoint in self.endpoint_list:
             endpoint_items.append(endpoint['label'])
         self.ui.ComboBoxEndPoint.addItems(endpoint_items)
-        self.ui.ComboBoxEndPoint.setCurrentIndex(1)
+        self.ui.ComboBoxEndPoint.setCurrentIndex(0)
         self.ui.ComboBoxEndPoint.currentIndexChanged.connect(self.comboBoxEndPointChanged)
 
-        self.comboBoxEndPointChanged(1)
+        self.comboBoxEndPointChanged(0)
 
     def comboBoxEndPointChanged(self, index):
         # 父地址使用情况

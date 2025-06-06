@@ -5,11 +5,14 @@ from common.config import VERSION, AUTHOR
 app_name = 'MyApp'
 build_command = "nuitka --standalone --mingw64 --enable-plugin=pyside6 "
 # build_command += "--windows-disable-console "
-# build_command += "--include-package=pysha3 "
 build_command += "--windows-icon-from-ico=resource/images/logo.png --output-dir=out "
 build_command += f"--windows-company-name={AUTHOR}  --windows-product-name={app_name} "
 build_command += f"--windows-product-version={VERSION} "
+build_command += "--include-package=multiaddr --include-package=ipfshttpclient --include-package=idna "
+build_command += "--include-package=hdwallet "
+build_command += "--include-package=web3 "
 build_command += "--follow-import-to=common,components,view entry.py"
+
 # ========
 # 运行pack_resources.py
 # ========

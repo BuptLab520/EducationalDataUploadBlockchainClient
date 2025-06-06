@@ -76,3 +76,7 @@ logs
 resource_rc.py
 view/ui_login_window.py
 view/ui_main_window.py
+
+test
+build
+dist
