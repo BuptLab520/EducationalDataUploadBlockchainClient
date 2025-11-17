@@ -9,7 +9,7 @@ from cryptography.fernet import Fernet
 from eth_account import Account
 from hdwallet import HDWallet
 from mnemonic import Mnemonic
-from ecies import encrypt, decrypt
+from ecies import encrypt, decrypt 
 
 from common.aes import generate_key
 

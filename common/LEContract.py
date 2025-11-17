@@ -133,7 +133,7 @@ class LEContract:
                 "stateMutability": "view",
                 "type": "function"
             },
-            {
+                        {
                 "inputs": [
                     {
                         "internalType": "string",
@@ -154,6 +154,16 @@ class LEContract:
                         "internalType": "string",
                         "name": "LEA",
                         "type": "string"
+                    },
+                    {
+                        "internalType": "uint256",  
+                        "name": "timestamp",
+                        "type": "uint256"
+                    },
+                    {
+                        "internalType": "bytes16",  
+                        "name": "nonce",
+                        "type": "bytes16"
                     }
                 ],
                 "name": "StoreLE",
@@ -167,8 +177,8 @@ class LEContract:
         self.contract = self.w3.eth.contract(address=self.contract_address, abi=self.contract_abi)
         self.w3.eth.default_account = self.account.address
 
-    def store_LE(self, EDT, EDH, IPFSA, LEA):
-        hash = self.contract.functions.StoreLE(EDT, IPFSA, EDH, LEA).transact()
+    def store_LE(self, EDT, EDH, IPFSA, LEA, timestamp, nonce):
+        hash = self.contract.functions.StoreLE(EDT, IPFSA, EDH, LEA, timestamp, nonce).transact()
         return hash
 
     def get_LE1(self, EDH):
